@@ -9,3 +9,6 @@ s=G.start(6);s.board[0]=2;s.board[1]=2;assert.equal(G.move(s,'left',()=>0).lengt
 for(const [top,base] of [[256,2],[512,4],[1024,4],[2048,8],[8192,16],[32768,32],[131072,64]])assert.equal(G.tier(top),base);
 s=G.start(5);delete s.minimum;s.board[0]=8192;s.board[1]=2;s.score=123;G.migrate(s);assert.equal(s.minimum,16);assert.equal(s.board[1],16);assert.equal(s.score,123);
 console.log('v1.1 spawn tier assertions passed.');
+let trace=G.slide([2,0,2,4,...Array(12).fill(0)],4,'left');assert.deepEqual(trace.motions,[{from:0,to:0,merge:true},{from:2,to:0,merge:true},{from:3,to:1,merge:false}]);
+for(let n of [4,5,6])for(let dir of ['left','right','up','down'])for(let k=0;k<200;k++){let board=Array.from({length:n*n},()=>[0,2,4,8][Math.floor(Math.random()*4)]),r=G.slide(board,n,dir),sum=Array(n*n).fill(0);for(let m of r.motions)sum[m.to]+=board[m.from];assert.deepEqual(sum,r.board);assert.equal(new Set(r.motions.map(m=>m.from)).size,board.filter(Boolean).length);}
+console.log('Motion trace tests passed (2400 randomized boards).');

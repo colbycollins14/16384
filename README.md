@@ -39,3 +39,6 @@ Each power starts with one charge and caps at five. Rewards cycle Undo → Swap 
 Run `node test.cjs` for engine assertions. To preview on a computer run `python3 -m http.server 8000` in this directory and open `http://localhost:8000`. Offline service worker installation requires HTTPS on a phone. When deploying updates, increment the CACHE version in `sw.js`.
 
 The balancing is an initial design, not empirically tuned. Engine assertions and JavaScript syntax were checked; actual iPhone Safari testing has not been performed.
+
+## v1.2 animation update
+Upload the seven files in the update ZIP to the root of the existing repository, commit to main, and wait for Pages deployment. Open the app online, close and reopen if needed. Saves use the unchanged localStorage key. Animation options are under the ? help dialog: Fast, Smooth, Off. Reduced-motion preferences override these settings. Visual effects do not delay game moves. Physical Safari testing is still needed.
